@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every spin $s\\in\\{1,\\tfrac32,2,\\tfrac52,\\ldots\\}$, let $n=2s$",
+      "id": "spin-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two local spaces have equal dimension $n+1$. The density matrix satisfies $\\rho\\succeq0$ and $\\operatorname{tr}\\rho=1$, so pure and mixed states are included.",
+      "id": "density-state",
+      "lean_fragment": "∀ ρ : Matrix (Fin (n + 1) × Fin (n + 1)) (Fin (n + 1) × Fin (n + 1)) ℂ,\n      ρ.PosSemidef → ρ.trace = 1 → ∀ a c b d : Fin 3 → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the magnetic basis indexed by $k=0,\\ldots,n$, put $(J_z)_{kk}=n/2-k$ and $(J_+)_{k,k+1}=\\sqrt{(k+1)(n-k)}$ for $0\\le k<n$. All other entries of the respective matrices are zero. Define $J_x=(J_++J_+^\\dagger)/2$ and $J_y=(J_+-J_+^\\dagger)/(2i)$, where $i$ denotes the imaginary unit and $\\dagger$ denotes conjugate transpose.",
+      "id": "spin-generators",
+      "lean_fragment": "noncomputable def HighSpinCHSHTarget.Jplus (n : ℕ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := fun i r =>\n  let s : ℝ := (n : ℝ) / 2\n  let m : ℝ := s - r.val\n  if i.val + 1 = r.val then (Real.sqrt (s * (s + 1) - m * (m + 1)) : ℂ) else 0\n\nnoncomputable def HighSpinCHSHTarget.Jx (n : ℕ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  (1 / 2 : ℂ) • (HighSpinCHSHTarget.Jplus n + (HighSpinCHSHTarget.Jplus n)ᴴ)\n\nnoncomputable def HighSpinCHSHTarget.Jy (n : ℕ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  (1 / (2 * I) : ℂ) • (HighSpinCHSHTarget.Jplus n - (HighSpinCHSHTarget.Jplus n)ᴴ)\n\nnoncomputable def HighSpinCHSHTarget.Jz (n : ℕ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  diagonal fun k => (((n : ℝ) / 2 - k.val : ℝ) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each real unit direction $u=(u_0,u_1,u_2)$, use the linear spin observable $S_u=u_0J_x+u_1J_y+u_2J_z$ in the spin-$s$ representation defined below.",
+      "id": "linear-projection",
+      "lean_fragment": "noncomputable def HighSpinCHSHTarget.spinComponent (n : ℕ) (u : Fin 3 → ℝ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  (u 0 : ℂ) • HighSpinCHSHTarget.Jx n +\n    (u 1 : ℂ) • HighSpinCHSHTarget.Jy n + (u 2 : ℂ) • HighSpinCHSHTarget.Jz n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each direction $u\\in\\{a,c,b,d\\}$ belongs to $\\mathbb{R}^3$ and satisfies $u_0^2+u_1^2+u_2^2=1$.",
+      "id": "four-unit-settings",
+      "lean_fragment": "ρ.PosSemidef → ρ.trace = 1 → ∀ a c b d : Fin 3 → ℝ,\n        HighSpinCHSHTarget.unit a → HighSpinCHSHTarget.unit c →\n        HighSpinCHSHTarget.unit b → HighSpinCHSHTarget.unit d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For arbitrary unit directions $a,c$ for Alice and $b,d$ for Bob, set\n\n$$\\mathcal{B}=S_a\\otimes S_b+S_a\\otimes S_d+S_c\\otimes S_b-S_c\\otimes S_d.$$",
+      "id": "chsh-operator",
+      "lean_fragment": "noncomputable def HighSpinCHSHTarget.chshOperator (n : ℕ) (a c b d : Fin 3 → ℝ) :\n    Matrix (Fin (n + 1) × Fin (n + 1)) (Fin (n + 1) × Fin (n + 1)) ℂ :=\n  HighSpinCHSHTarget.spinComponent n a ⊗ₖ HighSpinCHSHTarget.spinComponent n b +\n    HighSpinCHSHTarget.spinComponent n a ⊗ₖ HighSpinCHSHTarget.spinComponent n d +\n    HighSpinCHSHTarget.spinComponent n c ⊗ₖ HighSpinCHSHTarget.spinComponent n b -\n    HighSpinCHSHTarget.spinComponent n c ⊗ₖ HighSpinCHSHTarget.spinComponent n d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove the assertion that for every such $s,\\rho,a,c,b,d$,\n\n$$\\left|\\operatorname{tr}(\\rho\\mathcal{B})\\right|\\le 2s^2=\\frac{n^2}{2}.$$\n\nThis is the nonviolation assertion for the CHSH inequality under local linear spin measurements. Equivalently, the spin-$s$ CHSH parameter in equation (7) of the source is at most one for every such state.",
+      "id": "trace-bound",
+      "lean_fragment": "‖(ρ * HighSpinCHSHTarget.chshOperator n a c b d).trace‖ ≤ (n : ℝ) ^ 2 / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-da56d424ce38eaa4b01142093eb1525400731372",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the question as a pointwise bound on the absolute expectation, over every equal-spin density matrix and every tuple of real unit settings.",
+      "credit": "Hanotel and Loubenets posed the high-spin question in §1 and the spin-1 conjecture in §5. The archive credits Cha and Lee for spin one and records the fixed TrureTuring result for the general equal-spin bound.",
+      "motivation": "The question asks whether entanglement can produce a CHSH violation when both parties are restricted to two linear projections of the same spin at least one.",
+      "statement": "For every spin $s\\in\\{1,\\tfrac32,2,\\tfrac52,\\ldots\\}$, let $n=2s$ and let $\\rho$ be an arbitrary density matrix on $\\mathbb{C}^{n+1}\\otimes\\mathbb{C}^{n+1}$. For each real unit direction $u=(u_0,u_1,u_2)$, use the linear spin observable $S_u=u_0J_x+u_1J_y+u_2J_z$ in the spin-$s$ representation defined below. For arbitrary unit directions $a,c$ for Alice and $b,d$ for Bob, set\n\n$$\\mathcal{B}=S_a\\otimes S_b+S_a\\otimes S_d+S_c\\otimes S_b-S_c\\otimes S_d.$$\n\nProve or disprove the assertion that for every such $s,\\rho,a,c,b,d$,\n\n$$\\left|\\operatorname{tr}(\\rho\\mathcal{B})\\right|\\le 2s^2=\\frac{n^2}{2}.$$\n\nThis is the nonviolation assertion for the CHSH inequality under local linear spin measurements. Equivalently, the spin-$s$ CHSH parameter in equation (7) of the source is at most one for every such state.",
+      "title": "Hanotel–Loubenets question on Clauser–Horne–Shimony–Holt (CHSH) nonviolation for high-spin linear measurements"
+    },
+    "zh": {
+      "contribution": "冻结目标逐点表述该问题，对每个相同自旋、任意双体密度矩阵和任意四个实单位测量方向给出 CHSH 期望绝对值的上界。",
+      "credit": "Hanotel 和 Loubenets 在第 1 节提出高自旋问题，并在第 5 节提出自旋 1 猜想。档案记载 Cha 和 Lee 解决自旋 1，固定 TrureTuring 声明证明一般的相同高自旋界。",
+      "motivation": "原文问双方使用两个线性自旋投影时，纠缠能否使相同自旋且自旋至少为一的双体系统违反 CHSH 不等式。",
+      "statement": "对每个自旋量子数 $s\\in\\{1,\\tfrac32,2,\\tfrac52,\\ldots\\}$，令 $n=2s$，并令 $\\rho$ 为 $\\mathbb{C}^{n+1}\\otimes\\mathbb{C}^{n+1}$ 上的任意密度矩阵。对每个实单位方向 $u=(u_0,u_1,u_2)$，采用下述自旋 $s$ 表示中的线性自旋可观测量 $S_u=u_0J_x+u_1J_y+u_2J_z$。Alice 的两个测量方向为任意单位向量 $a,c$，Bob 的为任意单位向量 $b,d$。令\n\n$$\\mathcal{B}=S_a\\otimes S_b+S_a\\otimes S_d+S_c\\otimes S_b-S_c\\otimes S_d.$$\n\n证明或否证下列断言：对每个这样的 $s,\\rho,a,c,b,d$，都有\n\n$$\\left|\\operatorname{tr}(\\rho\\mathcal{B})\\right|\\le 2s^2=\\frac{n^2}{2}.$$\n\n该断言表示局域线性自旋测量下 CHSH 不等式总成立。等价地，原文式 (7) 中的自旋 $s$ CHSH 参数对每个这样的状态均不超过 1。",
+      "title": "Hanotel–Loubenets 关于自旋至少为 1 的线性自旋测量 Clauser–Horne–Shimony–Holt（CHSH）不等式问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-015015-9A8A-HighSpinCHSHNonviolation",
+  "review_scope": {
+    "boundary_cases": "The minimum n=2, singular density matrices, coincident settings, and equality at the bound all lie in the target. The spin-1/2 domain starts at n=1 and is excluded by the original high-spin scope.",
+    "correspondence": {
+      "conclusion": "The target is the universal bound |tr(ρB)|≤2s²=n²/2, equivalent to the statement that the normalized maximum in equation (7) is at most one.",
+      "correspondence": "The Lean target uses pair-indexed matrices, four linear spin projections in the order and signs of equation (2), and the complex norm of the trace. The manuscript and target agree on the complete pointwise statement.",
+      "definitions": "Use d=n+1, n=2s, and label magnetic levels by k from 0 to n. The spin-1 matrices (13)–(14) fix the orientation, and the cited companion formulas give the adjacent coefficients at general spin.",
+      "hypotheses": "The conditions are natural n≥2, a complex bipartite positive semidefinite trace-one matrix, and four separately quantified real unit directions.",
+      "reviewer": "site-review-n5ZdSE-4NJ_IrN68irqKrw-Xc-XR09vh9MAcWzqaDko",
+      "scope": "The source’s §5 conjecture concerns nonseparable pure spin-1 states and is covered by n=2. The independent explicit formula for the maximum over general traceless observables is posed with (9) and footnote 4.",
+      "source_statement": "The Introduction, p.4, asks if the CHSH inequality can be violated under Alice and Bob high-spin measurements. Equations (1)–(2) and (5)–(7) fix the absolute expectation and the criterion on equal spin spaces."
+    },
+    "dependencies": "The target uses Mathlib matrices, real and complex arithmetic, PSD, the trace and the Kronecker product. The fixed TrureTuring declaration is the cited proof for the same proposition. Paper equations (5) and (7) explain the normalized maximum.",
+    "domains": "Both local dimensions equal n+1. The natural parameter n≥2 represents all integer and half-integer s≥1. The state and all four directions vary independently over their respective domains.",
+    "nonvacuity": "For any n≥2 the projector onto the first tensor product basis vector is PSD of trace one. The four equal unit z directions are admissible, and that instance attains the threshold.",
+    "preparer": "site-publication-da56d424ce38eaa4b01142093eb1525400731372",
+    "reviewer": "site-review-n5ZdSE-4NJ_IrN68irqKrw-Xc-XR09vh9MAcWzqaDko",
+    "source_sha256": "392d732df44026788701bc9b109eaa75c47db6a55ff2319ccccbea432959d8a2",
+    "target_digest": "6b7a9e0bf5eda1d347fdfeb63d6b87563ba308b80cb7ff07fccde051ab149fa2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Louis Hanotel",
+      "Elena R. Loubenets"
+    ],
+    "locator": "§1, printed and PDF p. 4, paragraph beginning “However, up to the moment the problem whether or not the CHSH inequality is violated under Alice and Bob high spin s ≥ 1 measurements is still open”. Equations (2), (5)–(7), pp. 2–3, give the CHSH operator and spin-s criterion. §5, p. 17, gives the spin-1 conjecture and its consequences (70)–(72).",
+    "path": "README.md",
+    "prior_credit": "Hanotel and Loubenets explicitly pose the high-spin question in the Introduction and derive the spin-1 nonviolation for several state families in §3, with further numerical evidence in §5. Their §5 universal spin-1 conclusion is conditional on the conjecture. The archive records Cha and Lee (2026), arXiv:2603.10296v2, as settling the spin-1 case for all two-qutrit states. The fixed TrureTuring declaration proves the stated bound for every integer n = 2s ≥ 2 and every density matrix.",
+    "revision": "da56d424ce38eaa4b01142093eb1525400731372",
+    "sha256": "392d732df44026788701bc9b109eaa75c47db6a55ff2319ccccbea432959d8a2"
+  },
+  "source_digest": "392d732df44026788701bc9b109eaa75c47db6a55ff2319ccccbea432959d8a2",
+  "sources": {
+    "README.md": {
+      "sha256": "392d732df44026788701bc9b109eaa75c47db6a55ff2319ccccbea432959d8a2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix Kronecker ComplexOrder\nopen Matrix Complex\n\n/-- Raising operator for spin n/2 in order of decreasing magnetic number. -/\nnoncomputable def HighSpinCHSHTarget.Jplus (n : ℕ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ := fun i r =>\n  let s : ℝ := (n : ℝ) / 2\n  let m : ℝ := s - r.val\n  if i.val + 1 = r.val then (Real.sqrt (s * (s + 1) - m * (m + 1)) : ℂ) else 0\n\nnoncomputable def HighSpinCHSHTarget.Jx (n : ℕ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  (1 / 2 : ℂ) • (HighSpinCHSHTarget.Jplus n + (HighSpinCHSHTarget.Jplus n)ᴴ)\n\nnoncomputable def HighSpinCHSHTarget.Jy (n : ℕ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  (1 / (2 * I) : ℂ) • (HighSpinCHSHTarget.Jplus n - (HighSpinCHSHTarget.Jplus n)ᴴ)\n\nnoncomputable def HighSpinCHSHTarget.Jz (n : ℕ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  diagonal fun k => (((n : ℝ) / 2 - k.val : ℝ) : ℂ)\n\nnoncomputable def HighSpinCHSHTarget.spinComponent (n : ℕ) (u : Fin 3 → ℝ) :\n    Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ :=\n  (u 0 : ℂ) • HighSpinCHSHTarget.Jx n +\n    (u 1 : ℂ) • HighSpinCHSHTarget.Jy n + (u 2 : ℂ) • HighSpinCHSHTarget.Jz n\n\ndef HighSpinCHSHTarget.unit (u : Fin 3 → ℝ) : Prop :=\n  u 0 ^ 2 + u 1 ^ 2 + u 2 ^ 2 = 1\n\nnoncomputable def HighSpinCHSHTarget.chshOperator (n : ℕ) (a c b d : Fin 3 → ℝ) :\n    Matrix (Fin (n + 1) × Fin (n + 1)) (Fin (n + 1) × Fin (n + 1)) ℂ :=\n  HighSpinCHSHTarget.spinComponent n a ⊗ₖ HighSpinCHSHTarget.spinComponent n b +\n    HighSpinCHSHTarget.spinComponent n a ⊗ₖ HighSpinCHSHTarget.spinComponent n d +\n    HighSpinCHSHTarget.spinComponent n c ⊗ₖ HighSpinCHSHTarget.spinComponent n b -\n    HighSpinCHSHTarget.spinComponent n c ⊗ₖ HighSpinCHSHTarget.spinComponent n d\n\n/-- Local linear spin measurements satisfy the CHSH bound for every n ≥ 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    ∀ ρ : Matrix (Fin (n + 1) × Fin (n + 1)) (Fin (n + 1) × Fin (n + 1)) ℂ,\n      ρ.PosSemidef → ρ.trace = 1 → ∀ a c b d : Fin 3 → ℝ,\n        HighSpinCHSHTarget.unit a → HighSpinCHSHTarget.unit c →\n        HighSpinCHSHTarget.unit b → HighSpinCHSHTarget.unit d →\n          ‖(ρ * HighSpinCHSHTarget.chshOperator n a c b d).trace‖ ≤ (n : ℝ) ^ 2 / 2\n",
+    "state": "preparing",
+    "target_digest": "6b7a9e0bf5eda1d347fdfeb63d6b87563ba308b80cb7ff07fccde051ab149fa2"
+  },
+  "target_id": "proposition"
+}
