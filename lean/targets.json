@@ -24,6 +24,30 @@
           "value": "该界确定仅使用线性自旋投影的两设置 CHSH 检验能否见证两个相同自旋且自旋至少为 1 的系统的非局域性。其适用范围涵盖任意纠缠态和可分态。"
         }
       },
+      "review": {
+        "boundary_cases": "The minimum n=2, singular density matrices, coincident settings, and equality at the bound all lie in the target. The spin-1/2 domain starts at n=1 and is excluded by the original high-spin scope.",
+        "correspondence": {
+          "conclusion": "The target is the universal bound |tr(ρB)|≤2s²=n²/2, equivalent to the statement that the normalized maximum in equation (7) is at most one.",
+          "correspondence": "The Lean target uses pair-indexed matrices, four linear spin projections in the order and signs of equation (2), and the complex norm of the trace. The manuscript and target agree on the complete pointwise statement.",
+          "definitions": "Use d=n+1, n=2s, and label magnetic levels by k from 0 to n. The spin-1 matrices (13)–(14) fix the orientation, and the cited companion formulas give the adjacent coefficients at general spin.",
+          "hypotheses": "The conditions are natural n≥2, a complex bipartite positive semidefinite trace-one matrix, and four separately quantified real unit directions.",
+          "reviewer": "site-review-n5ZdSE-4NJ_IrN68irqKrw-Xc-XR09vh9MAcWzqaDko",
+          "scope": "The source’s §5 conjecture concerns nonseparable pure spin-1 states and is covered by n=2. The independent explicit formula for the maximum over general traceless observables is posed with (9) and footnote 4.",
+          "source_statement": "The Introduction, p.4, asks if the CHSH inequality can be violated under Alice and Bob high-spin measurements. Equations (1)–(2) and (5)–(7) fix the absolute expectation and the criterion on equal spin spaces."
+        },
+        "dependencies": "The target uses Mathlib matrices, real and complex arithmetic, PSD, the trace and the Kronecker product. The fixed TrureTuring declaration is the cited proof for the same proposition. Paper equations (5) and (7) explain the normalized maximum.",
+        "domains": "Both local dimensions equal n+1. The natural parameter n≥2 represents all integer and half-integer s≥1. The state and all four directions vary independently over their respective domains.",
+        "evidence": {
+          "audit_sha256": "f11479bb7b85cc39ad5882f9ce2f251dd323c96ad1fbf057b17c5e2296cbfc4b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a3d8355cc83ca7ec24a8ca441d5a2c15eaf6fd1f6a1b3289d4f139b6634a77b0"
+        },
+        "nonvacuity": "For any n≥2 the projector onto the first tensor product basis vector is PSD of trace one. The four equal unit z directions are admissible, and that instance attains the threshold.",
+        "preparer": "site-publication-da56d424ce38eaa4b01142093eb1525400731372",
+        "reviewer": "site-review-n5ZdSE-4NJ_IrN68irqKrw-Xc-XR09vh9MAcWzqaDko",
+        "source_sha256": "392d732df44026788701bc9b109eaa75c47db6a55ff2319ccccbea432959d8a2",
+        "target_digest": "6b7a9e0bf5eda1d347fdfeb63d6b87563ba308b80cb7ff07fccde051ab149fa2"
+      },
       "source": {
         "authors": [
           "Louis Hanotel",
@@ -35,7 +59,7 @@
         "revision": "da56d424ce38eaa4b01142093eb1525400731372",
         "sha256": "392d732df44026788701bc9b109eaa75c47db6a55ff2319ccccbea432959d8a2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6b7a9e0bf5eda1d347fdfeb63d6b87563ba308b80cb7ff07fccde051ab149fa2"
     }
   }

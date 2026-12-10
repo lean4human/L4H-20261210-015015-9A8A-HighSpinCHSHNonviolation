@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=2 gives the two-qutrit case, n=3 gives spin 3/2, and the spin-1/2 case n=1 lies outside the question.",
+      "clause": "spin-domain",
+      "conclusion": "For each admissible n the remaining universal binders assert the bound for every associated state and for all four settings.",
+      "definitions": "The manuscript sets n=2s. Both Lean matrix dimensions use n+1, which is the d=2s+1 of the discussion before equation (5).",
+      "dependencies": "The reindexing is integer arithmetic using n=2s and requires only the spin dimensions and domain stated in the paper.",
+      "hypotheses": "The source lower bound s≥1 becomes exactly the hypothesis 2≤n in the universal Lean implication.",
+      "nonvacuity": "Every natural n≥2 gives an admissible local Hilbert space with a normalized basis vector and hence a product state.",
+      "quantifiers": "The Introduction asks about every equal local spin at least one. Taking n=2s gives a bijection to the natural numbers at least two.",
+      "scope_and_credit": "The general high-spin question is from Hanotel and Loubenets, §1 p.4. The later fixed TrureTuring declaration quantifies over the same spin range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The PSD hypothesis admits rank-one and other singular states, including pure entangled states, as well as full-rank mixed states.",
+      "clause": "density-state",
+      "conclusion": "The bound concerns the trace of this matrix times the CHSH operator on the same pair-indexed space.",
+      "definitions": "Basis pairs in Fin(n+1) × Fin(n+1) index the complex matrix on the tensor product of the two equal local spaces.",
+      "dependencies": "Matrix.PosSemidef, ordinary matrix multiplication and Matrix.trace are the Mathlib notions used for this state and its expectation.",
+      "hypotheses": "The state conditions are positive semidefiniteness and trace one. These match the two-qudit state convention and §5 equation (71).",
+      "nonvacuity": "For each allowed n, the projector onto the first product basis vector is PSD with trace one. The normalized identity is another allowed state.",
+      "quantifiers": "For each n, the density matrix rho is arbitrary before the independent universal quantification of all settings.",
+      "scope_and_credit": "The paper covers arbitrary states in (5)–(7). Its §5 passage from pure to mixed spin-1 states is conditional on its spin-1 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Jz endpoint eigenvalues are s and −s. At n=2 the upper Jx entry is 1/√2 and the upper Jy entry is −i/√2, as in §2 equation (13).",
+      "clause": "spin-generators",
+      "conclusion": "These definitions fix the observables used in the CHSH inequality, including the upper-entry Jy sign from 1/(2i).",
+      "definitions": "At row k and column k+1 the source magnetic value is m=s−(k+1). The radicand s(s+1)−m(m+1) equals (k+1)(n−k). The diagonal is s−k. The adjoint combinations give Jx and Jy.",
+      "dependencies": "The definitions use the real square root, complex scalar multiplication, diagonal matrices and conjugate transpose. The companion paper locates the general matrices in lines 210–237.",
+      "hypotheses": "The upper adjacent entry exists for 0≤k<n. The test i.val+1=r.val gives this support, and the diagonal construction gives the stated Jz entries.",
+      "nonvacuity": "For each n≥2 the first adjacent Jplus entry is √n, and all index pairs receive concrete entries.",
+      "quantifiers": "The generators are fixed functions of n on each local space. Each row and column index ranges over all of Fin(n+1).",
+      "scope_and_credit": "Hanotel and Loubenets give the spin-1 matrices in (13)–(14). The fixed archive records the matching general-spin matrices and the change from one-based to zero-based indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coordinate directions recover Jx, Jy and Jz respectively. Reversing a direction changes the sign of its spin component.",
+      "clause": "linear-projection",
+      "conclusion": "Each factor in the tensor terms is exactly the linear observable along its own measurement direction, in the same spin representation.",
+      "definitions": "The real coordinates of u are cast to complex scalars and multiply Jx, Jy and Jz in the order in equation (10), with indices shifted by one.",
+      "dependencies": "The projection uses linear combinations of the frozen generators with real coefficients, using Mathlib complex scalar arithmetic.",
+      "hypotheses": "The projection formula defines a matrix for any real u. The four unit direction assumptions restrict its uses in the bound.",
+      "nonvacuity": "The unit direction (0,0,1) yields the explicitly defined Jz, and it can serve as a setting for either party.",
+      "quantifiers": "For each admissible spin, spinComponent is evaluated at each of the four independently universally quantified directions.",
+      "scope_and_credit": "Equation (10) defines the spin-1 linear projection, and the cited companion spin-s definition gives the same construction for general s.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated or opposite directions remain admissible. The schema covers the entire product of four unit spheres.",
+      "clause": "four-unit-settings",
+      "conclusion": "The resulting inequality holds for every admissible tuple, which is equivalent to bounding the optimized value for each state.",
+      "definitions": "The shared unit predicate on lines 30–31 is u₀²+u₁²+u₂²=1, the squared Euclidean norm criterion for a real unit direction.",
+      "dependencies": "Only the real coordinate encoding and elementary equivalence between Euclidean length one and squared length one enter this clause.",
+      "hypotheses": "All four directions must be unit. There is no hypothesis of distinctness, orthogonality or coplanarity.",
+      "nonvacuity": "Taking a=c=b=d=(0,0,1) satisfies all four hypotheses for every allowed spin.",
+      "quantifiers": "Each of a,c,b,d is universally quantified as a real three-coordinate function. Its own unit hypothesis appears as a separate implication.",
+      "scope_and_credit": "The four CHSH settings are those of equation (2), with their unit-vector restriction explicit in the spin-1 expression (15).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a=c and b=d, cancellation gives 2 S_a⊗S_b. This checks both the final minus sign and the local factor order.",
+      "clause": "chsh-operator",
+      "conclusion": "This operator expands equation (15) at spin one and is the matrix B appearing inside the trace in the assertion.",
+      "definitions": "Set A₁=S_a, A₂=S_c, B₁=S_b, B₂=S_d. The four Kronecker products are ordered as in equation (2) with signs +,+,+,−.",
+      "dependencies": "Mathlib’s Kronecker product implements the tensor product on the ordered pair basis. The four input spin components use the frozen definitions.",
+      "hypotheses": "The factor matrices act on the separate equal-dimensional local spaces. The surrounding theorem supplies the four unit constraints.",
+      "nonvacuity": "Equal z directions are allowed and give 2 Jz⊗Jz, a nonzero operator for each admitted spin.",
+      "quantifiers": "The CHSH operator is defined for each n and each tuple of directions. The theorem specializes it to all unit tuples.",
+      "scope_and_credit": "The sign convention comes from Hanotel and Loubenets §1 equation (2) and the linear-spin specialization in §2 equation (15).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is included. For equal z directions the highest-weight product state has expectation 2s², an admissible boundary value recorded in the archive.",
+      "clause": "trace-bound",
+      "conclusion": "The registered assertion is the nonviolation inequality ≤ with threshold 2s². A strict excess for one admissible tuple would refute the universal proposition.",
+      "definitions": "The norm of the complex trace is its absolute value, and (n:ℝ)^2/2=2s². Equations (5) and (7) identify the normalized maximum as Υ/(2s²).",
+      "dependencies": "For the source equivalence, the maximum exists on the compact product of unit spheres by continuity. The Lean target directly states the pointwise bound and uses no optimization hypothesis.",
+      "hypotheses": "The n≥2, PSD, trace-one, and four unit hypotheses are exactly the surrounding hypotheses of the manuscript inequality.",
+      "nonvacuity": "The product state and settings along z satisfy the premises at every n≥2. The full conclusion also covers entangled pure states and mixtures.",
+      "quantifiers": "The conclusion is pointwise for every spin, every density matrix and every unit tuple. For a fixed state it is equivalently a bound on the maximum of the absolute expectation.",
+      "scope_and_credit": "Hanotel and Loubenets pose the general question and state the spin-1 conjecture. TrureTuring proves the equal-spin bound in its fixed result. Cha and Lee are credited in the archive for spin one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a3d8355cc83ca7ec24a8ca441d5a2c15eaf6fd1f6a1b3289d4f139b6634a77b0",
+  "repository": "lean4human/L4H-20261210-015015-9A8A-HighSpinCHSHNonviolation",
+  "reviewer_operation": "site-review-n5ZdSE-4NJ_IrN68irqKrw-Xc-XR09vh9MAcWzqaDko",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The excerpts cover the requested spin range, state space and normalization, magnetic generators, linear spin projection, all four unit settings, the signed CHSH tensor sum and the pointwise absolute trace bound. The Introduction p.4 poses the general question. Equations (1)–(2) and (5)–(7) fix its observable and threshold. Section 2 (10), (13)–(15) and the archived companion locators fix the spin convention. Section 5 formulates the included spin-one pure nonseparable case and derives its conditional consequences (70)–(72). The separate question following (9) ranges over all traceless observables in the stated spectral interval and asks for a general explicit formula.",
+  "source_digest": "392d732df44026788701bc9b109eaa75c47db6a55ff2319ccccbea432959d8a2",
+  "target_id": "proposition"
+}
