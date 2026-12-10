@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-015015-9A8A-HighSpinCHSHNonviolation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every spin $s\\in\\{1,\\tfrac32,2,\\tfrac52,\\ldots\\}$, let $n=2s$ and let $\\rho$ be an arbitrary density matrix on $\\mathbb{C}^{n+1}\\otimes\\mathbb{C}^{n+1}$. For each real unit direction $u=(u_0,u_1,u_2)$, use the linear spin observable $S_u=u_0J_x+u_1J_y+u_2J_z$ in the spin-$s$ representation defined below. For arbitrary unit directions $a,c$ for Alice and $b,d$ for Bob, set\n\n$$\\mathcal{B}=S_a\\otimes S_b+S_a\\otimes S_d+S_c\\otimes S_b-S_c\\otimes S_d.$$\n\nProve or disprove the assertion that for every such $s,\\rho,a,c,b,d$,\n\n$$\\left|\\operatorname{tr}(\\rho\\mathcal{B})\\right|\\le 2s^2=\\frac{n^2}{2}.$$\n\nThis is the nonviolation assertion for the CHSH inequality under local linear spin measurements. Equivalently, the spin-$s$ CHSH parameter in equation (7) of the source is at most one for every such state.",
+          "title": "Hanotel–Loubenets question on Clauser–Horne–Shimony–Holt (CHSH) nonviolation for high-spin linear measurements",
+          "value": "The bound determines whether the two-setting CHSH test built from linear spin projections can witness nonlocality of two equal-spin systems with spin at least one. It applies to arbitrary entangled states as well as separable states."
+        },
+        "zh": {
+          "statement": "对每个自旋量子数 $s\\in\\{1,\\tfrac32,2,\\tfrac52,\\ldots\\}$，令 $n=2s$，并令 $\\rho$ 为 $\\mathbb{C}^{n+1}\\otimes\\mathbb{C}^{n+1}$ 上的任意密度矩阵。对每个实单位方向 $u=(u_0,u_1,u_2)$，采用下述自旋 $s$ 表示中的线性自旋可观测量 $S_u=u_0J_x+u_1J_y+u_2J_z$。Alice 的两个测量方向为任意单位向量 $a,c$，Bob 的为任意单位向量 $b,d$。令\n\n$$\\mathcal{B}=S_a\\otimes S_b+S_a\\otimes S_d+S_c\\otimes S_b-S_c\\otimes S_d.$$\n\n证明或否证下列断言：对每个这样的 $s,\\rho,a,c,b,d$，都有\n\n$$\\left|\\operatorname{tr}(\\rho\\mathcal{B})\\right|\\le 2s^2=\\frac{n^2}{2}.$$\n\n该断言表示局域线性自旋测量下 CHSH 不等式总成立。等价地，原文式 (7) 中的自旋 $s$ CHSH 参数对每个这样的状态均不超过 1。",
+          "title": "Hanotel–Loubenets 关于自旋至少为 1 的线性自旋测量 Clauser–Horne–Shimony–Holt（CHSH）不等式问题",
+          "value": "该界确定仅使用线性自旋投影的两设置 CHSH 检验能否见证两个相同自旋且自旋至少为 1 的系统的非局域性。其适用范围涵盖任意纠缠态和可分态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Louis Hanotel",
+          "Elena R. Loubenets"
+        ],
+        "locator": "§1, printed and PDF p. 4, paragraph beginning “However, up to the moment the problem whether or not the CHSH inequality is violated under Alice and Bob high spin s ≥ 1 measurements is still open”. Equations (2), (5)–(7), pp. 2–3, give the CHSH operator and spin-s criterion. §5, p. 17, gives the spin-1 conjecture and its consequences (70)–(72).",
+        "path": "README.md",
+        "prior_credit": "Hanotel and Loubenets explicitly pose the high-spin question in the Introduction and derive the spin-1 nonviolation for several state families in §3, with further numerical evidence in §5. Their §5 universal spin-1 conclusion is conditional on the conjecture. The archive records Cha and Lee (2026), arXiv:2603.10296v2, as settling the spin-1 case for all two-qutrit states. The fixed TrureTuring declaration proves the stated bound for every integer n = 2s ≥ 2 and every density matrix.",
+        "revision": "da56d424ce38eaa4b01142093eb1525400731372",
+        "sha256": "392d732df44026788701bc9b109eaa75c47db6a55ff2319ccccbea432959d8a2"
+      },
+      "state": "preparing",
+      "target_digest": "6b7a9e0bf5eda1d347fdfeb63d6b87563ba308b80cb7ff07fccde051ab149fa2"
+    }
+  }
 }
